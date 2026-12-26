@@ -172,7 +172,7 @@ function show(q){
  box.innerHTML=`<div class="row"><span>${queue===all?topics[q.t]:'Fehlerrunde'} · ${count}/${queue===all?data[q.t].length:queue.length}</span><progress aria-label="Erledigte Aufgaben" max="${all.length}" value="${done.size}"></progress></div>
  <p id="task">${task}</p><h2 id="line" lang="${sentence&&[0,1,2,3,7,8].includes(q.i)?'de':'fr'}">${line}</h2>
  <form>${others.length?'<div class="options">'+choices.map(c=>'<button type="button">'+c+'</button>').join('')+'</div>':
- (sentence?'<textarea rows="3" lang="fr" aria-labelledby="task line" placeholder="Schreibe den ganzen Satz auf Französisch." spellcheck="false" required></textarea>':'<input lang="fr" aria-labelledby="task line" placeholder="Fehlenden Ausdruck einsetzen" autocomplete="off" autocapitalize="none" spellcheck="false" required>')+'<div class="keys">'+[...'éèêîàçôù’'].map(c=>'<button type="button">'+c+'</button>').join('')+'</div>'}
+ (sentence?'<textarea rows="3" lang="fr" aria-labelledby="task line" placeholder="Schreibe den ganzen Satz auf Französisch." spellcheck="false" required></textarea>':'<input lang="fr" aria-labelledby="task line" placeholder="Fehlenden Ausdruck einsetzen" autocomplete="off" autocapitalize="none" spellcheck="false" required>')+'<div class="keys">'+[...'éèêîàçôùœ’'].map(c=>'<button type="button">'+c+'</button>').join('')+'</div>'}
  <div id="feedback"></div><footer><span>${done.size} von ${all.length} erledigt</span>${others.length?'':'<button class="primary">Prüfen</button>'}</footer></form>`
  const form=box.querySelector('form'),input=form.querySelector('input,textarea'),foot=form.querySelector('footer')
  form.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>{input.setRangeText(b.textContent,input.selectionStart,input.selectionEnd,'end');input.focus()})
@@ -228,7 +228,7 @@ show(all[0])
 function withTime(time,...clauses){
  return clauses.flatMap(c=>[time+', '+c+'.',c[0].toUpperCase()+c.slice(1)+' '+time.toLowerCase()+'.'])
 }
-const exam=[
+const original=[
  ['Jeden Samstag gehen wir zum Fischmarkt.',
  [...withTime('Tous les samedis','nous allons au marché aux poissons','on va au marché aux poissons'),
  ...withTime('Chaque samedi','nous allons au marché aux poissons','on va au marché aux poissons')],
@@ -261,6 +261,85 @@ const exam=[
  ['Je me lève tôt parce que je m’occupe du petit-déjeuner.','Je me lève tôt car je m’occupe du petit-déjeuner.','Je me lève tôt puisque je m’occupe du petit-déjeuner.','Comme je m’occupe du petit-déjeuner, je me lève tôt.'],
  'Vergleiche je me lève und je m’occupe. Vor dem Vokal fällt das e von me weg. S’occuper de und le petit-déjeuner ergeben s’occuper du petit-déjeuner.']
 ]
+// Jede Gruppe enthält zehn Aufgaben. Pro Test werden je zwei gezogen.
+const groups=[
+ [original[0],original[7],
+ ['Alle Strände der Stadt sind schön.',['Toutes les plages de la ville sont belles.','Toutes les plages de la ville sont jolies.'],'Plage ist weiblich. Im Plural passen toutes und belles dazu.'],
+ ['Der Trainer schreit die ganze Zeit.',['L’entraîneur crie tout le temps.','L’entraîneur crie sans arrêt.'],'Temps ist männlich und steht hier im Singular. Die feste Wendung lautet tout le temps.'],
+ ['Jeden Morgen bereite ich das Frühstück vor.',[...withTime('Tous les matins','je prépare le petit-déjeuner'),...withTime('Chaque matin','je prépare le petit-déjeuner')],'Nach tous les steht matins im Plural, nach chaque steht matin im Singular.'],
+ ['Die ganze Familie besucht Marseille.',['Toute la famille visite Marseille.','La famille entière visite Marseille.'],'Famille ist weiblich und steht im Singular. Das Verb endet deshalb auf -e.'],
+ ['Alle Touristen warten am Hafen.',['Tous les touristes attendent au port.','Au port, tous les touristes attendent.'],'Touristes steht im Plural. Attendre bildet die dritte Person Plural mit -ent.'],
+ ['Wir bleiben den ganzen Nachmittag am Strand.',withTime('Tout l’après-midi','nous restons à la plage','on reste à la plage','nous restons sur la plage','on reste sur la plage').concat(withTime('Toute l’après-midi','nous restons à la plage','on reste à la plage','nous restons sur la plage','on reste sur la plage')),'Après-midi kann männlich oder weiblich sein. Vor dem Vokal steht l’.'],
+ ['Die Spielerinnen trainieren jeden Tag.',[...withTime('Tous les jours','les joueuses s’entraînent'),...withTime('Chaque jour','les joueuses s’entraînent')],'Vor dem Vokal wird se zu s’. Tous les jours drückt die tägliche Wiederholung aus.'],
+ ['Meine Schwester kennt alle Viertel von Marseille.',['Ma sœur connaît tous les quartiers de Marseille.','Ma sœur connait tous les quartiers de Marseille.'],'Quartier ist männlich. Für alle Viertel brauchst du tous les quartiers.']
+ ],
+ [original[1],original[5],
+ ['Dieser Strand ist ruhiger als der Hafen.',['Cette plage est plus calme que le port.','Cette plage est plus tranquille que le port.'],'Plage ist weiblich. Vor calme steht beim Vergleich plus, danach que.'],
+ ['Die Wanderung ist weniger interessant als das Spiel.',['La randonnée est moins intéressante que le match.','La randonnée est moins intéressante que la rencontre.'],'Moins … que bedeutet weniger … als. Intéressante bezieht sich auf la randonnée.'],
+ ['Die Häuser sind genauso alt wie die Bibliothek.',['Les maisons sont aussi vieilles que la bibliothèque.','Les maisons sont aussi anciennes que la bibliothèque.'],'Aus vieux wird im weiblichen Plural vieilles. Gleichheit drückt aussi … que aus.'],
+ ['Myriam ist grösser als ihre Schwester.',['Myriam est plus grande que sa sœur.'],'Grande bezieht sich auf Myriam. Vor sœur steht das weibliche Possessivwort sa.'],
+ ['Diese Spielerinnen sind kreativer als wir.',['Ces joueuses sont plus créatives que nous.'],'Im weiblichen Plural wird aus créatif die Form créatives. Nach que steht hier nous.'],
+ ['Dieser Fisch ist weniger teuer als die anderen.',['Ce poisson est moins cher que les autres.','Ce poisson coûte moins cher que les autres.'],'Moins cher bedeutet weniger teuer. Les autres ersetzt die anderen Fische.'],
+ ['Unsere Stadt ist genauso schön wie Marseille.',['Notre ville est aussi belle que Marseille.','Notre ville est aussi jolie que Marseille.'],'Zu ville passt die weibliche Form belle oder jolie. Für den Vergleich brauchst du aussi … que.'],
+ ['Das Stadion ist grösser als die Schule.',['Le stade est plus grand que l’école.'],'Grand bezieht sich auf le stade. Vor école wird la zu l’.']
+ ],
+ [original[3],original[8],
+ ['Das ist die grösste Bibliothek der Stadt.',['C’est la plus grande bibliothèque de la ville.','C’est la bibliothèque la plus grande de la ville.','Voici la plus grande bibliothèque de la ville.'],'Grande steht meist vor bibliothèque. Bei Nachstellung wiederholst du den Artikel la.'],
+ ['Karima ist die beste Spielerin der Mannschaft.',['Karima est la meilleure joueuse de l’équipe.'],'Der Superlativ von bonne ist la meilleure. Vor équipe steht l’.'],
+ ['Hier sind die günstigsten Fische des Marktes.',['Voici les poissons les moins chers du marché.','Voilà les poissons les moins chers du marché.','Ce sont les poissons les moins chers du marché.'],'Wiederhole les vor moins und setze cher in den Plural.'],
+ ['Das ist das ruhigste Viertel von Marseille.',['C’est le quartier le plus calme de Marseille.','C’est le quartier le plus tranquille de Marseille.','C’est le plus calme des quartiers de Marseille.'],'Calme folgt auf quartier. Vor plus steht nochmals le.'],
+ ['Das sind die ältesten Restaurants der Stadt.',['Ce sont les plus vieux restaurants de la ville.','Ce sont les restaurants les plus anciens de la ville.','Ce sont les plus anciens restaurants de la ville.','Ce sont les restaurants les plus vieux de la ville.'],'Vieux bleibt im männlichen Plural unverändert. De la ville gibt die Vergleichsgruppe an.'],
+ ['Myriam ist die kreativste Spielerin des Vereins.',['Myriam est la joueuse la plus créative du club.','Myriam est la plus créative des joueuses du club.'],'Créative passt zu joueuse. De und le verschmelzen vor club zu du.'],
+ ['Das ist der schönste Strand der Region.',['C’est la plus belle plage de la région.','C’est la plage la plus belle de la région.','C’est la plus jolie plage de la région.','C’est la plage la plus jolie de la région.'],'Plage ist weiblich. Der Superlativ von belle lautet la plus belle.'],
+ ['Das ist die stärkste Mannschaft des Viertels.',['C’est l’équipe la plus forte du quartier.','C’est la plus forte équipe du quartier.'],'Équipe ist weiblich. Bei nachgestelltem forte brauchst du nochmals la.']
+ ],
+ [original[2],original[4],
+ ['Du stehst um sieben Uhr auf.',['Tu te lèves à sept heures.','Tu te lèves à 7 heures.','Tu te lèves à 7 h.','Tu te lèves à 7h.'],'Nach tu steht te. Beachte den Akzent und das -s in lèves.'],
+ ['Wir baden im Mittelmeer.',['Nous nous baignons dans la Méditerranée.','On se baigne dans la Méditerranée.','Nous nous baignons en Méditerranée.','On se baigne en Méditerranée.','Nous nous baignons dans la mer Méditerranée.','On se baigne dans la mer Méditerranée.'],'Se baigner bedeutet baden. Bei nous steht ein zweites nous vor dem Verb.'],
+ ['Ihr beeilt euch nicht.',['Vous ne vous dépêchez pas.','Vous ne vous pressez pas.'],'Die Verneinung umschliesst das Reflexivpronomen und das Verb. Die Endung bei vous ist -ez.'],
+ ['Der Trainer regt sich während des Spiels auf.',withTime('Pendant le match','l’entraîneur s’énerve','le coach s’énerve','l’entraîneur se fâche'),'Vor énerve wird se zu s’. Pendant le match bedeutet während des Spiels.'],
+ ['Ich fühle mich in der Natur wohl.',['Je me sens bien dans la nature.','Dans la nature, je me sens bien.','Je me sens bien en pleine nature.'],'Die erste Person von se sentir lautet je me sens. Bien beschreibt das Befinden.'],
+ ['Die Kinder gehen nach dem Abendessen ins Bett.',withTime('Après le dîner','les enfants se couchent','les enfants vont se coucher').concat(withTime('Après le souper','les enfants se couchent','les enfants vont se coucher')),'Bei les enfants steht se. In der Schweiz ist auch souper für Abendessen üblich.'],
+ ['Wir gehen im alten Viertel spazieren.',['Nous nous promenons dans le vieux quartier.','On se promène dans le vieux quartier.','Nous nous promenons dans le quartier ancien.','On se promène dans le quartier ancien.'],'Vergleiche nous nous promenons mit on se promène. Bei nous entfällt der accent grave.'],
+ ['Meine Mutter kümmert sich um die Touristen.',['Ma mère s’occupe des touristes.','Ma maman s’occupe des touristes.'],'S’occuper verlangt de. Zusammen mit les ergibt das des.']
+ ],
+ [original[6],original[9],
+ ['Wir müssen uns beeilen, weil das Spiel beginnt.',['Nous devons nous dépêcher parce que le match commence.','On doit se dépêcher parce que le match commence.','Il faut nous dépêcher parce que le match commence.','Il faut qu’on se dépêche parce que le match commence.'],'Nach devoir steht der Infinitiv. Das Reflexivpronomen richtet sich nach dem Subjekt.'],
+ ['Ich möchte mich nach dem Training ausruhen.',withTime('Après l’entraînement','je voudrais me reposer','j’aimerais me reposer','je souhaite me reposer'),'Nach je voudrais oder j’aimerais folgt der Infinitiv mit me.'],
+ ['Du musst dich um das Frühstück kümmern.',['Tu dois t’occuper du petit-déjeuner.','Il faut que tu t’occupes du petit-déjeuner.'],'Zu tu gehört te. Vor occuper wird daraus t’.'],
+ ['Die Kinder wollen im Meer baden.',['Les enfants veulent se baigner dans la mer.','Les enfants veulent se baigner en mer.','Les enfants veulent se baigner à la mer.'],'Bei les enfants lautet die Form von vouloir veulent. Se baigner bleibt im Infinitiv.'],
+ ['Wir können uns nicht auf das Spiel vorbereiten.',['Nous ne pouvons pas nous préparer pour le match.','Nous ne pouvons pas nous préparer au match.','On ne peut pas se préparer pour le match.','On ne peut pas se préparer au match.'],'Ne … pas umschliesst die Form von pouvoir. Das Reflexivpronomen steht vor préparer.'],
+ ['Karima muss jeden Morgen trainieren.',[...withTime('Tous les matins','Karima doit s’entraîner'),...withTime('Chaque matin','Karima doit s’entraîner')],'Nach doit folgt s’entraîner. Bei tous les matins steht matin im Plural.'],
+ ['Ich gehe früh ins Bett, weil ich müde bin.',['Je me couche tôt parce que je suis fatigué.','Je me couche tôt parce que je suis fatiguée.','Je vais me coucher tôt parce que je suis fatigué.','Je vais me coucher tôt parce que je suis fatiguée.'],'Beim reflexiven Verb steht me vor couche. Je nach Person passt fatigué oder fatiguée.'],
+ ['Ihr könnt euch nach dem Spiel ausruhen.',withTime('Après le match','vous pouvez vous reposer'),'Das erste vous ist das Subjekt. Das zweite vous gehört zum Infinitiv reposer.']
+ ]
+]
+const pool=groups.flat()
+const historyKey='marseille.exam.50.v1'
+let used=[]
+let storageAvailable=true
+function shuffle(items){
+ for(let i=items.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[items[i],items[j]]=[items[j],items[i]]
+ }
+ return items
+}
+function drawExam(){
+ try{
+  const saved=storageAvailable?JSON.parse(localStorage.getItem(historyKey)):null
+  if(Array.isArray(saved)&&saved.length<=pool.length&&saved.length%10===0&&
+   new Set(saved).size===saved.length&&saved.every(i=>Number.isInteger(i)&&pool[i])&&
+   groups.every(group=>saved.filter(i=>group.includes(pool[i])).length===saved.length/5)) used=saved
+ }catch{storageAvailable=false} // Ohne Browserspeicher bleibt die Auswahl im Arbeitsspeicher.
+ const excluded=new Set(used.length===pool.length?used.slice(-10):used)
+ if(used.length===pool.length) used=[]
+ const ids=shuffle(groups.flatMap(group=>shuffle(group.map(q=>pool.indexOf(q)).filter(i=>!excluded.has(i))).slice(0,2)))
+ used.push(...ids)
+ try{if(storageAvailable)localStorage.setItem(historyKey,JSON.stringify(used))}catch{storageAvailable=false}
+ return ids.map(i=>pool[i])
+}
+let exam=[]
 const practice=document.querySelector('#practice'), test=document.querySelector('#test')
 const toggle=document.querySelector('#toggle')
 function switchMode(){
@@ -273,16 +352,17 @@ function switchMode(){
 }
 toggle.onclick=switchMode
 function testKey(s){
- return clean(s).replace(/petit[-‑ ]déjeuner/g,'petit déjeuner').trim()
+ return clean(s).replace(/oe/g,'œ').replace(/entraî/g,'entrai').replace(/ car /g,' parce que ').replace(/petit[-‑ ]déjeuner/g,'petit déjeuner').trim()
 }
 function startTest(){
- test.innerHTML='<div class="row">Abschlusstest · Deutsch → Französisch</div><h2>Ein Tag in Marseille</h2><p>Übersetze alle zehn Sätze vollständig ins Französische. Achte auf die Akzente. Du kannst deine Antworten bis zur Abgabe ändern. Danach siehst du die Lösungen.</p><form></form>'
+ exam=drawExam()
+ test.innerHTML='<div class="row">Abschlusstest · Deutsch → Französisch</div><h2>Ein Tag in Marseille</h2><p>Übersetze zehn zufällig ausgewählte Sätze aus dem Pool von 50 ins Französische. Achte auf die Akzente. Du kannst deine Antworten bis zur Abgabe ändern. Danach siehst du die Lösungen.</p><form></form>'
  const form=test.querySelector('form')
  const fields=exam.map(([de],i)=>{
   const part=document.createElement('section')
   part.innerHTML='<label for="answer'+i+'">'+(i+1)+'. '+de+'</label><textarea id="answer'+i+'" lang="fr" rows="2" spellcheck="false" autocomplete="off" required></textarea><div class="keys"></div>'
   const field=part.querySelector('textarea')
-  for(const key of 'éèêîàçôù’'){
+  for(const key of 'éèêîàçôùœ’'){
    const button=document.createElement('button')
    button.type='button'
    button.textContent=key
@@ -318,7 +398,7 @@ function startTest(){
    test.append(part)
   })
   const actions=document.createElement('footer')
-  actions.innerHTML='<button class="link">Zur Repetition</button><button class="primary">Test wiederholen</button>'
+  actions.innerHTML='<button class="link">Zur Repetition</button><button class="primary">10 neue Sätze →</button>'
   actions.firstChild.onclick=switchMode
   actions.lastChild.onclick=()=>{startTest();toggle.scrollIntoView()}
   test.append(actions)
