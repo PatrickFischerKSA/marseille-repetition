@@ -14,11 +14,11 @@ header b{background:#163f60;color:white;border-radius:7px;padding:5px 9px;margin
 svg{position:absolute;right:0;bottom:0;height:100%}
 h1{position:relative;font:italic bold 48px/.98 Georgia;margin:31px 0 0 36px;letter-spacing:-2px}
 h1 span{font-style:normal;font-size:1.33em}
-button,input{font:inherit;color:inherit;border:1px solid #c6d3d7;border-radius:11px;background:white;padding:12px 16px}
+button,input,textarea{font:inherit;color:inherit;border:1px solid #c6d3d7;border-radius:11px;background:white;padding:12px 16px}
 button{cursor:pointer;font-weight:650}
 button:hover{border-color:#13776e;background:#eef8f6}
 :focus-visible{outline:3px solid #dc8429;outline-offset:3px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 nav button{background:transparent;font-size:14px;padding:12px 3px}
 nav .on,.primary,.primary:hover{background:#143e60;color:white;border-color:#143e60}
 .primary:hover{background:#22567d}
@@ -28,7 +28,13 @@ progress{width:120px;height:9px;accent-color:#087f78}
 h2{font: bold 30px/1.3 Georgia;margin:9px 0 22px}
 p{margin:16px 0 0;color:#516271}
 .options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-input{width:100%}
+input,textarea{width:100%}
+textarea{resize:vertical;line-height:1.5}
+article{overflow-wrap:anywhere}
+#feedback strong{display:block}
+#feedback strong+br{display:none}
+#feedback button{display:block;margin-top:10px}
+#feedback:empty{display:none}
 .keys{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
 .keys button{padding:4px 10px;background:#f4f7f7}
 footer{margin-top:20px;flex-wrap:wrap}
@@ -47,7 +53,7 @@ article{padding:20px 16px}h2{font-size:25px}.options{grid-template-columns:1fr}h
 }
 </style>
 <main>
-<header><div><b>FR</b> Unité 1 · Repetition</div><span>20 Aufgaben · ca. 10 Min.</span></header>
+<header><div><b>FR</b> Unité 1 · Repetition</div><span>45 Aufgaben · frei wählbar</span></header>
 <div class="hero">
 <svg viewBox="0 0 840 202" aria-hidden="true">
 <defs>
@@ -75,14 +81,30 @@ article{padding:20px 16px}h2{font-size:25px}.options{grid-template-columns:1fr}h
 <article aria-live="polite"></article>
 </main>
 <script>
-const topics=['Wortschatz','Steigerung','Reflexive Verben','Tout & Co.']
+const topics=['Marseille','Alltag & Sport','Steigerung','Reflexive Verben','Tout & Co.','Ganze Sätze']
 const data=[
 [
 ['Was bedeutet «le quartier»?','Le Panier est un quartier de Marseille.','das Stadtviertel','Ein quartier ist ein Teil einer Stadt.','der Hafen','der Markt'],
 ['Wo leiht man Bücher aus?','Je cherche un livre. Je vais à …','la bibliothèque','La bibliothèque ist die Bibliothek. La librairie ist die Buchhandlung.','la librairie','la plage'],
 ['Ergänze «Wanderung».','On fait une ___ dans les calanques.','randonnée','Une randonnée ist eine Wanderung. Achte auf das doppelte n und die Endung -ée.'],
+['Ergänze «Hafen» im Ortsnamen.','Le bateau quitte le Vieux-___.','Port','Le port ist der Hafen. Beim Namen Vieux-Port schreibt man beide Wörter gross.'],
+['Wie heisst «jemandem einen Ort empfehlen»?','Tu peux me ___ un endroit calme ?','conseiller','Conseiller quelque chose à quelqu’un bedeutet jemandem etwas empfehlen.','visiter','écouter'],
+['Ergänze «Fischmarkt» ohne Artikel.','Nous achetons du poisson au ___.','marché aux poissons','Le marché ist der Markt. Für den Fischmarkt verbindest du marché und poissons mit aux.'],
+['Was sind «les calanques»?','Nous descendons vers la mer pour découvrir les calanques.','die Felsbuchten','Une calanque ist eine schmale Bucht zwischen steilen Felswänden.','die Inseln','die Wanderwege'],
+['Ergänze «Felsen» im Plural.','Après la baignade, on se repose sur les ___.','rochers','Un rocher ist ein Felsen. Das Plural-s ist stumm.'],
+['Ergänze den französischen Namen des Mittelmeers.','Nous nous baignons dans la ___.','Méditerranée|mer Méditerranée','La Méditerranée heisst das Mittelmeer. Achte auf das doppelte r und die Akzente.'],
+['Ergänze «berühmt» mit einem Wort, das mit c beginnt.','Pourquoi cette église est-elle si ___ ?','célèbre','Célèbre hat zuerst einen accent aigu, dann einen accent grave.']
+],[
+['Ergänze «Frühstück» ohne Artikel.','Je prépare le ___ pour ma famille.','petit-déjeuner|petit déjeuner','Le petit-déjeuner ist das Frühstück, le déjeuner das Mittagessen.'],
+['Ergänze «sich kümmern um» in der passenden Form.','Le guide ___ des touristes.','s’occupe','S’occuper de bedeutet sich kümmern um. De und les ergeben des.'],
 ['Welcher Ausdruck bedeutet «sich beeilen»?','Le bus part dans une minute !','se dépêcher','Se reposer heisst sich ausruhen, s’énerver heisst sich aufregen.','se reposer','s’énerver'],
-['Ergänze «Mannschaft».','Karima joue dans une ___ de foot.','équipe','Une équipe besteht aus mehreren Spielerinnen oder Spielern.']
+['Ergänze «Mannschaft».','Karima joue dans une ___ de foot.','équipe','Une équipe besteht aus mehreren Spielerinnen oder Spielern.'],
+['Ergänze «Trainer» in der männlichen Form.','Notre ___ prépare les joueuses pour le match.','entraîneur|entraineur','Un entraîneur trainiert eine Mannschaft. Eine Spielerin heisst une joueuse.'],
+['Ergänze «Spielerinnen».','Les deux nouvelles ___ sont très fortes.','joueuses','Un joueur wird im Femininum zu une joueuse. Im Plural kommt ein s dazu.'],
+['Was bedeutet «se sentir bien»?','Je me sens bien dans la nature.','sich wohlfühlen','Se sentir beschreibt das Befinden. Je me sens fatigué bedeutet ich fühle mich müde.','sich vorbereiten','sich langweilen'],
+['Ergänze «spazieren gehen» mit dem reflexiven Verb.','Après le match, nous aimons ___ au Vieux-Port.','nous promener','Se promener bedeutet spazieren gehen. Nach aimons folgt der Infinitiv mit dem Pronomen nous.'],
+['Welches Verb bedeutet «ins Bett gehen»?','Il est tard. Les enfants vont …','se coucher','Se coucher bedeutet ins Bett gehen. Se lever heisst aufstehen.','se lever','se baigner'],
+['Ergänze «sich vorbereiten» im Präsens.','Avant le match, je ___ pour la compétition.','me prépare','Se préparer à oder se préparer pour bedeutet sich auf etwas vorbereiten.']
 ],
 [
 ['weniger ernst als · sérieux','Karima est ___ Myriam.','moins sérieuse que','Weniger … als heisst moins … que. Aus sérieux wird bei Karima sérieuse.'],
@@ -104,11 +126,22 @@ const data=[
 ['Ergänze «jeden Samstag» mit einer Form von tout.','On joue au foot ___.','tous les samedis','Für die regelmässige Wiederholung mit tout brauchst du den Plural von le samedi.'],
 ['Ergänze «alle Strände».','Je voudrais visiter ___ de Marseille.','toutes les plages','La plage ist weiblich. Im Plural wird daraus toutes les plages.'],
 ['Ergänze «die ganze Mannschaft» mit einer Form von tout.','Le guide attend ___ au port.','toute l’équipe','Vor dem Vokal steht l’. Das Geschlecht erkennst du an une équipe, deshalb toute.']
+],[
+['Vergleiche die Spielerinnen. Beginne mit Karima und verwende créatif.','Karima ist kreativer als Myriam.','Karima est plus créative que Myriam.','Bilde den Vergleich mit plus … que und passe créatif an Karima an.'],
+['Beginne mit Myriam. Verwende fort und sérieux und ersetze Karima beim zweiten Vergleich durch ein Pronomen.','Myriam ist genauso stark wie Karima und weniger ernst als sie.','Myriam est aussi forte que Karima et moins sérieuse qu’elle.|Myriam est aussi forte que Karima et elle est moins sérieuse qu’elle.','Verwende aussi … que und moins … que. Vor elle fällt das e von que weg.'],
+['Bilde den Superlativ mit vieux. Beginne mit Le Panier.','Le Panier ist das älteste Viertel von Marseille.','Le Panier est le plus vieux quartier de Marseille.|Le Panier est le quartier le plus vieux de Marseille.','Vieux kann hier vor oder nach quartier stehen. Steht es danach, brauchst du vor plus nochmals le.'],
+['Übersetze mit voici und dem Superlativ von bon.','Hier sind die besten Spielerinnen der Region.','Voici les meilleures joueuses de la région.','Bon hat eine besondere Steigerungsform. Das Adjektiv muss wie joueuses im weiblichen Plural stehen.'],
+['Setze den ganzen Satz in die Mehrzahl. Beginne mit Ces poissons.','Ce poisson est le moins cher du marché.','Ces poissons sont les moins chers du marché.','Ändere das Demonstrativwort, das Nomen, das Verb und den Superlativ. Der Markt bleibt im Singular.'],
+['Schreibe den Satz mit nous statt je. Passe beide Verben an.','Je me lève tôt et je me dépêche.','Nous nous levons tôt et nous nous dépêchons.|Nous nous levons tôt et nous dépêchons.','Achte auf Subjekt und Reflexivpronomen. Bei nous hat lever keinen accent grave.'],
+['Verneine mit ne … jamais. Behalte alle anderen Satzteile bei.','Les enfants s’ennuient à la plage.','Les enfants ne s’ennuient jamais à la plage.','Setze ne vor das Reflexivpronomen und jamais hinter das konjugierte Verb.'],
+['Übersetze mit devoir und einer Form von tout. Beginne mit Je.','Ich muss jeden Samstag trainieren.','Je dois m’entraîner tous les samedis.|Je dois m’entrainer tous les samedis.','Konjugiere devoir. Das Reflexivverb bleibt im Infinitiv, sein Pronomen richtet sich nach je. Samstag steht im Plural.'],
+['Übersetze mit tout und se reposer. Beginne mit der Mannschaft.','Die ganze Mannschaft ruht sich nach dem Spiel aus.','Toute l’équipe se repose après le match.|Toute l’équipe se repose après la rencontre.','Équipe ist weiblich und steht im Singular. Das bestimmt die Form von tout und die Verbform.'],
+['Verbinde die Sätze mit parce que. Ersetze beide Male je durch nous und passe alle Verbformen an.','Je me couche tôt. Je dois me lever à six heures.','Nous nous couchons tôt parce que nous devons nous lever à six heures.|Nous nous couchons tôt parce que nous devons nous lever à 6 heures.|Nous nous couchons tôt parce que nous devons nous lever à 6 h.|Nous nous couchons tôt parce que nous devons nous lever à 6h.','Im ersten Teil wird se coucher konjugiert. Im zweiten Teil ist devoir konjugiert und das Reflexivpronomen steht direkt vor lever.']
 ]]
 const all=data.flatMap((group,t)=>group.map((item,i)=>({item,t,i})))
 const nav=document.querySelector('nav'), box=document.querySelector('article')
 let queue=all, done=new Map(), current
-const clean=s=>s.trim().toLowerCase().normalize('NFC').replace(/[’‘´`]/g,"'").replace(/\s*'\s*/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ')
+const clean=s=>s.trim().toLowerCase().normalize('NFC').replace(/[’‘´`]/g,"'").replace(/\s*'\s*/g,"'").replace(/\s*[.!?]+$/,'').replace(/,/g,' ').replace(/\s+/g,' ')
 function tabs(){
  nav.replaceChildren()
  topics.forEach((name,t)=>{
@@ -124,40 +157,55 @@ function show(q){
  current=q; tabs()
  if(!q)return finish()
  const [task,line,answers,note,...others]=q.item, correct=answers.split('|')[0]
+ const sentence=q.t===topics.length-1
  const choices=[...others];choices.splice((q.i+1)%3,0,correct)
  const count=queue===all?q.i+1:queue.indexOf(q)+1
- box.innerHTML=`<div class="row"><span>${queue===all?topics[q.t]:'Fehlerrunde'} · ${count}/${queue===all?5:queue.length}</span><progress aria-label="Erledigte Aufgaben" max="20" value="${done.size}"></progress></div>
- <p id="task">${task}</p><h2 id="line" lang="fr">${line}</h2>
+ box.innerHTML=`<div class="row"><span>${queue===all?topics[q.t]:'Fehlerrunde'} · ${count}/${queue===all?data[q.t].length:queue.length}</span><progress aria-label="Erledigte Aufgaben" max="${all.length}" value="${done.size}"></progress></div>
+ <p id="task">${task}</p><h2 id="line" lang="${sentence&&[0,1,2,3,7,8].includes(q.i)?'de':'fr'}">${line}</h2>
  <form>${others.length?'<div class="options">'+choices.map(c=>'<button type="button">'+c+'</button>').join('')+'</div>':
- '<input lang="fr" aria-labelledby="task line" placeholder="Fehlenden Ausdruck einsetzen" autocomplete="off" autocapitalize="none" spellcheck="false" required><div class="keys">'+[...'éèêîàç’'].map(c=>'<button type="button">'+c+'</button>').join('')+'</div>'}
- <div id="feedback"></div><footer><span>${done.size} von 20 erledigt</span>${others.length?'':'<button class="primary">Prüfen</button>'}</footer></form>`
- const form=box.querySelector('form'),input=form.querySelector('input'),foot=form.querySelector('footer')
+ (sentence?'<textarea rows="3" lang="fr" aria-labelledby="task line" placeholder="Schreibe den ganzen Satz auf Französisch." spellcheck="false" required></textarea>':'<input lang="fr" aria-labelledby="task line" placeholder="Fehlenden Ausdruck einsetzen" autocomplete="off" autocapitalize="none" spellcheck="false" required>')+'<div class="keys">'+[...'éèêîàçôù’'].map(c=>'<button type="button">'+c+'</button>').join('')+'</div>'}
+ <div id="feedback"></div><footer><span>${done.size} von ${all.length} erledigt</span>${others.length?'':'<button class="primary">Prüfen</button>'}</footer></form>`
+ const form=box.querySelector('form'),input=form.querySelector('input,textarea'),foot=form.querySelector('footer')
  form.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>{input.setRangeText(b.textContent,input.selectionStart,input.selectionEnd,'end');input.focus()})
  form.querySelectorAll('.options button').forEach(b=>b.onclick=()=>check(b.textContent))
  form.onsubmit=e=>{e.preventDefault();if(input&&input.value.trim())check(input.value)}
- function check(value){
+ let hinted=false
+ function check(value, reveal=false){
  const ok=answers.split('|').some(a=>clean(a)===clean(value))
+ const fb=form.querySelector('#feedback')
+ if(sentence&&!ok&&!reveal&&!hinted&&!done.has(q)){
+  hinted=true
+  fb.className='bad'
+  fb.textContent='Versuch es nochmals. '+note
+  const solution=document.createElement('button')
+  solution.type='button'
+  solution.textContent='Musterlösung anzeigen'
+  solution.onclick=()=>check(input.value.trim(),true)
+  fb.append(solution)
+  input.focus()
+  return
+ }
+ fb.replaceChildren()
  done.set(q,{ok,value});tabs()
  if(input){input.value=value;input.disabled=true}
  form.querySelectorAll('.keys,.options').forEach(el=>el.remove())
  box.querySelector('progress').value=done.size
- const fb=form.querySelector('#feedback')
  fb.className=ok?'good':'bad'
  const title=document.createElement('strong')
- title.textContent=ok?'Richtig! '+correct:'Deine Antwort war «'+value+'». Richtig ist «'+correct+'».'
+ title.textContent=sentence?(ok?'Richtig!':'Musterlösung · '+correct):ok?'Richtig! '+correct:'Deine Antwort war «'+value+'». Richtig ist «'+correct+'».'
  fb.append(title,document.createElement('br'),note)
  box.querySelector('h2').textContent=line.replace('___',correct)
  const next=queue.slice(queue.indexOf(q)+1).concat(queue).find(x=>!done.has(x))
- foot.innerHTML='<span>'+done.size+' von 20 erledigt</span><button type="button" class="primary">'+(next?'Weiter →':'Auswertung')+'</button>'
+ foot.innerHTML='<span>'+done.size+' von '+all.length+' erledigt</span><button type="button" class="primary">'+(next?'Weiter →':'Auswertung')+'</button>'
  const b=foot.querySelector('button');b.onclick=()=>show(next);b.focus()
  }
  if(done.has(q))check(done.get(q).value)
 }
 function finish(){
  const wrong=all.filter(q=>!done.get(q).ok)
- box.innerHTML='<div class="row">Auswertung</div><h2>'+(20-wrong.length)+' von 20 richtig</h2>'+
- topics.map((s,t)=>'<div>'+s+' · '+(5-wrong.filter(q=>q.t===t).length)+'/5</div>').join('')+
- (wrong.length?'<h3>Zum Wiederholen</h3>'+wrong.map(({item:[task,line,a,n]})=>'<details><summary>'+task+'</summary>'+line.replace('___',a.split('|')[0])+'<br>'+n+'</details>').join(''):'<p>Bravo ! Du hast alle Aufgaben gelöst.</p>')+
+ box.innerHTML='<div class="row">Auswertung</div><h2>'+(all.length-wrong.length)+' von '+all.length+' richtig</h2>'+
+ topics.map((s,t)=>'<div>'+s+' · '+(data[t].length-wrong.filter(q=>q.t===t).length)+'/'+data[t].length+'</div>').join('')+
+ (wrong.length?'<h3>Zum Wiederholen</h3>'+wrong.map(({item:[task,line,a,n]})=>'<details><summary>'+task+'</summary>'+(line.includes('___')?line.replace('___',a.split('|')[0]):line+' → '+a.split('|')[0])+'<br>'+n+'</details>').join(''):'<p>Bravo ! Du hast alle Aufgaben gelöst.</p>')+
  '<footer><button class="link">Neu starten</button>'+(wrong.length?'<button class="primary">Fehler wiederholen ('+wrong.length+')</button>':'')+'</footer>'
  box.querySelector('.link').onclick=()=>{done.clear();queue=all;show(all[0])}
  if(wrong.length)box.querySelector('.primary').onclick=()=>{queue=wrong;wrong.forEach(q=>done.delete(q));show(queue[0])}
