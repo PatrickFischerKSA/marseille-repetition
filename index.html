@@ -51,9 +51,16 @@ main{padding:16px 12px}.hero{height:167px;margin:16px 0}svg{height:76%;max-width
 nav{grid-template-columns:1fr 1fr;gap:5px}nav button{padding:8px 2px}
 article{padding:20px 16px}h2{font-size:25px}.options{grid-template-columns:1fr}header{font-size:12px}progress{width:75px}
 }
+#toggle{width:100%;background:#ffce75;border-color:#ffce75;margin-bottom:10px;scroll-margin:10px}
+#toggle:hover{background:#ffdb99}
+#test section{padding:16px;margin-top:18px}
+#test form section{border-top:1px solid #dbe3e5;padding:18px 0 0}
+#test label{display:block;font-weight:650;margin-bottom:9px}
+#test p{color:inherit}
+#test textarea{min-height:85px}
 </style>
 <main>
-<header><div><b>FR</b> Unité 1 · Repetition</div><span>45 Aufgaben · frei wählbar</span></header>
+<header><div><b>FR</b> Unité 1 · Repetition</div><span>45 Übungen + Test</span></header>
 <div class="hero">
 <svg viewBox="0 0 840 202" aria-hidden="true">
 <defs>
@@ -77,8 +84,10 @@ article{padding:20px 16px}h2{font-size:25px}.options{grid-template-columns:1fr}h
 </svg>
 <h1 lang="fr">Un jour à<br><span>Marseille</span></h1>
 </div>
-<nav aria-label="Themen"></nav>
-<article aria-live="polite"></article>
+<button id="toggle">Abschlusstest · 10 Übersetzungen →</button>
+<div id="practice"><nav aria-label="Themen"></nav>
+<article aria-live="polite"></article></div>
+<article id="test" hidden></article>
 </main>
 <script>
 const topics=['Marseille','Alltag & Sport','Steigerung','Reflexive Verben','Tout & Co.','Ganze Sätze']
@@ -207,8 +216,113 @@ function finish(){
  topics.map((s,t)=>'<div>'+s+' · '+(data[t].length-wrong.filter(q=>q.t===t).length)+'/'+data[t].length+'</div>').join('')+
  (wrong.length?'<h3>Zum Wiederholen</h3>'+wrong.map(({item:[task,line,a,n]})=>'<details><summary>'+task+'</summary>'+(line.includes('___')?line.replace('___',a.split('|')[0]):line+' → '+a.split('|')[0])+'<br>'+n+'</details>').join(''):'<p>Bravo ! Du hast alle Aufgaben gelöst.</p>')+
  '<footer><button class="link">Neu starten</button>'+(wrong.length?'<button class="primary">Fehler wiederholen ('+wrong.length+')</button>':'')+'</footer>'
+ const testButton=document.createElement('button')
+ testButton.textContent='Zum Abschlusstest →'
+ testButton.onclick=switchMode
+ box.querySelector('footer').append(testButton)
  box.querySelector('.link').onclick=()=>{done.clear();queue=all;show(all[0])}
  if(wrong.length)box.querySelector('.primary').onclick=()=>{queue=wrong;wrong.forEach(q=>done.delete(q));show(queue[0])}
 }
 show(all[0])
+// Bei Zeit- und Ortsangaben sind beide Satzstellungen möglich.
+function withTime(time,...clauses){
+ return clauses.flatMap(c=>[time+', '+c+'.',c[0].toUpperCase()+c.slice(1)+' '+time.toLowerCase()+'.'])
+}
+const exam=[
+ ['Jeden Samstag gehen wir zum Fischmarkt.',
+ [...withTime('Tous les samedis','nous allons au marché aux poissons','on va au marché aux poissons'),
+ ...withTime('Chaque samedi','nous allons au marché aux poissons','on va au marché aux poissons')],
+ 'Für «jeden Samstag» kannst du tous les samedis oder chaque samedi verwenden. À und le verschmelzen zu au.'],
+ ['Unsere Mannschaft ist stärker als die Mannschaft von Karima.',
+ ['Notre équipe est plus forte que l’équipe de Karima.','Notre équipe est plus forte que celle de Karima.'],
+ 'Équipe ist weiblich. Deshalb heisst es plus forte und beim Verweis auf die andere Mannschaft celle de Karima.'],
+ ['Die Kinder langweilen sich nie am Strand.',
+ ['Les enfants ne s’ennuient jamais à la plage.','À la plage, les enfants ne s’ennuient jamais.','Les enfants ne s’ennuient jamais sur la plage.','Sur la plage, les enfants ne s’ennuient jamais.'],
+ 'Bei s’ennuyer wird y im Plural der dritten Person zu i. Ne … jamais umschliesst s’ennuient.'],
+ ['Das sind die schönsten Häuser des Viertels.',
+ ['Ce sont les plus belles maisons du quartier.','Ce sont les maisons les plus belles du quartier.','Voilà les plus belles maisons du quartier.','Voici les plus belles maisons du quartier.'],
+ 'Maisons ist weiblich und steht im Plural. Aus beau wird belles. De und le ergeben du.'],
+ ['Nach der Wanderung ruhen wir uns auf den Felsen aus.',
+ withTime('Après la randonnée','nous nous reposons sur les rochers','on se repose sur les rochers'),
+ 'Bei nous nous reposons ist das erste nous das Subjekt und das zweite das Reflexivpronomen.'],
+ ['Karima ist genauso ernsthaft wie Myriam.',
+ ['Karima est aussi sérieuse que Myriam.','Karima est tout aussi sérieuse que Myriam.'],
+ 'Gleichheit drückst du mit aussi … que aus. Sérieux wird in der weiblichen Form zu sérieuse.'],
+ ['Alle Spielerinnen müssen sich für das Spiel vorbereiten.',
+ ['Toutes les joueuses doivent se préparer pour le match.','Toutes les joueuses doivent se préparer au match.','Toutes les joueuses doivent se préparer pour la rencontre.'],
+ 'Joueuses verlangt toutes les. Nach doivent folgt der Infinitiv mit dem passenden Reflexivpronomen.'],
+ ['Wir verbringen den ganzen Tag in den Felsbuchten.',
+ ['Nous passons toute la journée dans les calanques.','On passe toute la journée dans les calanques.','Nous passons la journée entière dans les calanques.','On passe la journée entière dans les calanques.'],
+ 'Une journée ist weiblich. Passer toute la journée bedeutet den ganzen Tag verbringen.'],
+ ['Das ist das beste Restaurant der Stadt.',
+ ['C’est le meilleur restaurant de la ville.','Voilà le meilleur restaurant de la ville.','Voici le meilleur restaurant de la ville.','C’est le meilleur restaurant en ville.'],
+ 'Der Superlativ von bon lautet hier le meilleur. Restaurant ist männlich.'],
+ ['Ich stehe früh auf, weil ich mich um das Frühstück kümmere.',
+ ['Je me lève tôt parce que je m’occupe du petit-déjeuner.','Je me lève tôt car je m’occupe du petit-déjeuner.','Je me lève tôt puisque je m’occupe du petit-déjeuner.','Comme je m’occupe du petit-déjeuner, je me lève tôt.'],
+ 'Vergleiche je me lève und je m’occupe. Vor dem Vokal fällt das e von me weg. S’occuper de und le petit-déjeuner ergeben s’occuper du petit-déjeuner.']
+]
+const practice=document.querySelector('#practice'), test=document.querySelector('#test')
+const toggle=document.querySelector('#toggle')
+function switchMode(){
+ const entering=test.hidden
+ practice.hidden=entering
+ test.hidden=!entering
+ toggle.textContent=entering?'← Zurück zur Repetition':'Abschlusstest · 10 Übersetzungen →'
+ if(entering&&!test.childElementCount) startTest()
+ toggle.scrollIntoView({block:'start'})
+}
+toggle.onclick=switchMode
+function testKey(s){
+ return clean(s).replace(/petit[-‑ ]déjeuner/g,'petit déjeuner').trim()
+}
+function startTest(){
+ test.innerHTML='<div class="row">Abschlusstest · Deutsch → Französisch</div><h2>Ein Tag in Marseille</h2><p>Übersetze alle zehn Sätze vollständig ins Französische. Achte auf die Akzente. Du kannst deine Antworten bis zur Abgabe ändern. Danach siehst du die Lösungen.</p><form></form>'
+ const form=test.querySelector('form')
+ const fields=exam.map(([de],i)=>{
+  const part=document.createElement('section')
+  part.innerHTML='<label for="answer'+i+'">'+(i+1)+'. '+de+'</label><textarea id="answer'+i+'" lang="fr" rows="2" spellcheck="false" autocomplete="off" required></textarea><div class="keys"></div>'
+  const field=part.querySelector('textarea')
+  for(const key of 'éèêîàçôù’'){
+   const button=document.createElement('button')
+   button.type='button'
+   button.textContent=key
+   button.onclick=()=>{
+    field.setRangeText(key,field.selectionStart,field.selectionEnd,'end')
+    field.focus()
+    update()
+   }
+   part.lastChild.append(button)
+  }
+  form.append(part)
+  return field
+ })
+ const foot=document.createElement('footer')
+ foot.innerHTML='<span aria-live="polite"></span><button class="primary">Test abgeben</button>'
+ form.append(foot)
+ function update(){
+  fields.forEach(f=>f.setCustomValidity(f.value.trim()?'':'Bitte übersetze den ganzen Satz.'))
+  foot.firstChild.textContent=fields.filter(f=>f.value.trim()).length+' von '+exam.length+' beantwortet'
+ }
+ form.oninput=update
+ update()
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const values=fields.map(f=>f.value.trim())
+  const matches=exam.map(([,variants],i)=>variants.some(v=>testKey(v)===testKey(values[i])))
+  test.innerHTML='<div class="row">Abschlusstest · Auswertung</div><h2>'+matches.filter(Boolean).length+' von '+exam.length+' Punkten</h2><p>Pro Übereinstimmung mit einer hinterlegten Lösung gibt es einen Punkt. Auch andere Übersetzungen können richtig sein. Vergleiche sie mit den Beispielen.</p>'
+  exam.forEach(([de,variants,note],i)=>{
+   const part=document.createElement('section')
+   part.className=matches[i]?'good':'bad'
+   part.innerHTML='<strong>'+(i+1)+'. '+de+'</strong><div>'+(matches[i]?'✓ 1 Punkt':'Zum Vergleichen · 0 Punkte')+'</div><p>Deine Antwort</p><div lang="fr"></div><p>Musterlösung</p><b lang="fr">'+variants[0]+'</b><p>'+note+'</p>'
+   part.querySelector('div[lang]').textContent=values[i]
+   test.append(part)
+  })
+  const actions=document.createElement('footer')
+  actions.innerHTML='<button class="link">Zur Repetition</button><button class="primary">Test wiederholen</button>'
+  actions.firstChild.onclick=switchMode
+  actions.lastChild.onclick=()=>{startTest();toggle.scrollIntoView()}
+  test.append(actions)
+  toggle.scrollIntoView()
+ }
+}
 </script></html>
